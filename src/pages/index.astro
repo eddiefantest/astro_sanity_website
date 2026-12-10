@@ -1,0 +1,198 @@
+---
+import "../styles/global.css";
+import { getConference } from "../data/conference";
+
+const conference = await getConference();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="TechCLE — a meeting place for technology and Chinese-language education."
+    />
+    <meta name="theme-color" content="#f5f4ee" />
+    <title>TechCLE — Technology &amp; Chinese Language Education</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="TechCLE home">
+        <span class="brand-mark">T<span>×</span>C</span>
+        <span class="brand-caption">TECHNOLOGY<br />CHINESE LANGUAGE EDUCATION</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about"><span data-lang="en">About</span><span data-lang="zh">關於</span></a>
+        <a href="#themes"><span data-lang="en">Themes</span><span data-lang="zh">主題</span></a>
+        <a href="#details"><span data-lang="en">Details</span><span data-lang="zh">資訊</span></a>
+        <a href="#contact"><span data-lang="en">Contact</span><span data-lang="zh">聯絡</span></a>
+      </nav>
+      <button class="language-switch" type="button" aria-label="Switch language" aria-pressed="false">
+        <span data-lang="en">繁</span><span data-lang="zh">EN</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-topline">
+          <span data-lang="en">TECHCLE · {conference.dateLabel}</span>
+          <span data-lang="zh">TECHCLE · {conference.dateLabelZh}</span>
+          <span>HONG KONG · 香港</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">A shared space for new ideas</span><span data-lang="zh">共享創新理念的交流空間</span></p>
+            <h1 id="hero-title">
+              <span class="hero-title-en" data-lang="en">{conference.titleEn}</span>
+              <span class="hero-title-zh" data-lang="zh">{conference.titleZh}</span>
+            </h1>
+            <p class="hero-intro" data-lang="en">{conference.taglineEn}</p>
+            <p class="hero-intro" data-lang="zh">{conference.taglineZh}</p>
+            <a class="text-link hero-link" href="#about">
+              <span data-lang="en">Discover the conference</span>
+              <span data-lang="zh">探索會議</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero-art" aria-label="Abstract collage of learning and technology" role="img">
+            <div class="art-sun"></div>
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-block block-blue"></div>
+            <div class="art-block block-orange"></div>
+            <div class="art-type">文</div>
+            <div class="art-card">
+              <span class="art-card-label">IDEAS IN MOTION</span>
+              <span class="art-card-line"></span>
+              <span class="art-card-cn">學 · 教 · 創</span>
+            </div>
+            <span class="art-spark spark-one">✳</span>
+            <span class="art-spark spark-two">+</span>
+          </div>
+        </div>
+        <div class="hero-bottomline">
+          <span>LEARN TOGETHER / 一起學習</span>
+          <a href="#latest"><span data-lang="en">SCROLL TO EXPLORE</span><span data-lang="zh">向下探索</span> <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="latest section-wrap" id="latest" aria-labelledby="latest-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">STAY IN THE LOOP</span><span data-lang="zh">掌握最新資訊</span></p>
+          <h2 id="latest-title"><span data-lang="en">The latest</span><span data-lang="zh">最新消息</span></h2>
+        </div>
+        <div class="news-grid">
+          {conference.news.map((item, index) => (
+            <a class:list={["news-card", index === 0 && "news-card-featured"]} href={item.url}>
+              <span class="news-label"><span data-lang="en">{item.labelEn}</span><span data-lang="zh">{item.labelZh}</span></span>
+              <span class="news-title"><span data-lang="en">{item.titleEn}</span><span data-lang="zh">{item.titleZh}</span></span>
+              <span class="news-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="about section-wrap" id="about" aria-labelledby="about-title">
+        <div class="section-index">01 / THE WHY</div>
+        <div class="about-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">A CONVERSATION THAT MATTERS</span><span data-lang="zh">交流有意義的想法</span></p>
+          <h2 id="about-title">
+            <span data-lang="en">Technology changes.<br /><em>Human connection</em> stays.</span>
+            <span data-lang="zh">科技不斷演進，<br /><em>人與人的連結</em>始終重要。</span>
+          </h2>
+          <div class="about-bottom">
+            <p data-lang="en">{conference.aboutEn}</p>
+            <p data-lang="zh">{conference.aboutZh}</p>
+            <span class="round-stamp" aria-hidden="true"><span data-lang="en">THINK<br />TOGETHER</span><span data-lang="zh">一起<br />思考</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="themes section-wrap" id="themes" aria-labelledby="themes-title">
+        <div class="themes-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">WHAT WE'LL EXPLORE</span><span data-lang="zh">探索方向</span></p>
+            <h2 id="themes-title"><span data-lang="en">Three directions.<br />Many possibilities.</span><span data-lang="zh">三個方向，<br />無限可能。</span></h2>
+          </div>
+          <span class="section-index">02 / THE WHAT</span>
+        </div>
+        <div class="theme-list">
+          {conference.themes.map((theme, index) => (
+            <article class="theme-item">
+              <span class="theme-number">0{index + 1}</span>
+              <h3><span data-lang="en">{theme.titleEn}</span><span data-lang="zh">{theme.titleZh}</span></h3>
+              <p><span data-lang="en">{theme.descriptionEn}</span><span data-lang="zh">{theme.descriptionZh}</span></p>
+              <span class="theme-glyph" aria-hidden="true">{index === 0 ? "◌" : index === 1 ? "✳" : "↗"}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="details section-wrap" id="details" aria-labelledby="details-title">
+        <div class="section-index">03 / THE WHEN + WHERE</div>
+        <div class="details-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">SAVE A PLACE FOR IDEAS</span><span data-lang="zh">預留交流席位</span></p>
+          <h2 id="details-title"><span data-lang="en">Meet us<br />in Hong Kong.</span><span data-lang="zh">相約香港，<br />一起交流。</span></h2>
+          <div class="detail-cards">
+            <div class="detail-card">
+              <span class="detail-label"><span data-lang="en">WHEN</span><span data-lang="zh">日期</span></span>
+              <strong><span data-lang="en">{conference.dateLabel}</span><span data-lang="zh">{conference.dateLabelZh}</span></strong>
+              <span data-lang="en">Programme details coming soon</span>
+              <span data-lang="zh">活動詳情即將公布</span>
+            </div>
+            <div class="detail-card">
+              <span class="detail-label"><span data-lang="en">WHERE</span><span data-lang="zh">地點</span></span>
+              <strong><span data-lang="en">{conference.venueEn}</span><span data-lang="zh">{conference.venueZh}</span></strong>
+              <span data-lang="en">Details to follow</span>
+              <span data-lang="zh">更多資訊稍後公布</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="partners section-wrap" aria-label="Conference partners">
+        <div class="partner-col">
+          <span class="detail-label"><span data-lang="en">ORGANIZED BY</span><span data-lang="zh">主辦單位</span></span>
+          <strong><span data-lang="en">{conference.organizerEn}</span><span data-lang="zh">{conference.organizerZh}</span></strong>
+        </div>
+        <div class="partner-col">
+          <span class="detail-label"><span data-lang="en">WITH THANKS TO</span><span data-lang="zh">鳴謝</span></span>
+          <strong><span data-lang="en">{conference.supporterEn}</span><span data-lang="zh">{conference.supporterZh}</span></strong>
+        </div>
+        <p class="partner-note"><span data-lang="en">Partner information will be updated as the programme takes shape.</span><span data-lang="zh">合作夥伴資訊將隨活動安排逐步更新。</span></p>
+      </section>
+
+      <section class="contact-banner" id="contact">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">JOIN THE CONVERSATION</span><span data-lang="zh">歡迎加入交流</span></p>
+          <h2><span data-lang="en">Have an idea<br />to share?</span><span data-lang="zh">想分享你的<br />想法嗎？</span></h2>
+        </div>
+        <a class="contact-link" href="mailto:hello@example.com">
+          <span data-lang="en">Get in touch</span><span data-lang="zh">聯絡我們</span><span aria-hidden="true">↗</span>
+        </a>
+        <span class="contact-orbit orbit-left" aria-hidden="true"></span>
+        <span class="contact-orbit orbit-right" aria-hidden="true"></span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark">T<span>×</span>C</span>
+        <span class="brand-caption">TECHNOLOGY<br />CHINESE LANGUAGE EDUCATION</span>
+      </a>
+      <span>© TECHCLE · <span data-lang="en">LEARN TOGETHER</span><span data-lang="zh">一起學習</span></span>
+      <a href="#top"><span data-lang="en">BACK TO TOP</span><span data-lang="zh">返回頁首</span> ↑</a>
+    </footer>
+    <script>
+      const languageButton = document.querySelector(".language-switch");
+      languageButton?.addEventListener("click", () => {
+        const nextLanguage = document.documentElement.lang === "en" ? "zh" : "en";
+        document.documentElement.lang = nextLanguage;
+        languageButton.setAttribute("aria-pressed", String(nextLanguage === "zh"));
+      });
+    </script>
+  </body>
+</html>
